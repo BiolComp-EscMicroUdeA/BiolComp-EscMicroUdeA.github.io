@@ -4,6 +4,17 @@ title: "Publications"
 
 ## Selected Publications
 
+[`Harnessing single-cell gene regulatory networks for precision health`](https://doi.org/10.1177/10815589261483678)  
+*Julieth López-Castiblanco,  Liliana López-Kleine,  Yesid Cuesta-Astroz* (2026)  
+***Journal of Investigative Medicine***
+
+
+
+[![](images/Harnessing single-cell gene regulatory networks for precision health.PNG){width=300px}](https://doi.org/10.1177/10815589261483678)
+
+
+---
+
 [`The Single Cell Notebooks for inclusive and accessible training in single-cell and spatial omics`](https://www.nature.com/articles/s41588-026-02584-0)  
 *Adolfo Rojas-Hidalgo, Raúl Arias-Carrasco, Joyce Karoline Silva, Erick Armingol, Sebastián Urquiza-Zurich, Bruno Vinagre, Cesar A. Prada-Medina, 
 Sergio Triana, Daniela D. Russo, Diego Pérez-Stuardo, Emiliano Vicencio, Gerardo Muñoz, Cristóvão Antunes de Lanna, Leandro Santos, Gabriela Rapozo, 
