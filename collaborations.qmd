@@ -3,70 +3,165 @@ title: "Collaborators"
 ---
 
 ```{=html}
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 1rem;">
+<style>
+.cb{font-family:inherit;margin:1.5rem 0}
+.cb *{box-sizing:border-box}
+.cb-stats{display:flex;gap:12px;margin-bottom:14px}
+.cb-stat{flex:1;background:#f4f3ee;border-radius:8px;padding:10px 14px}
+.cb-stat small{display:block;font-size:12px;color:#666}
+.cb-stat b{font-size:22px;font-weight:500}
+.cb-map{background:#f9f9f9;border:0.5px solid #ddd;border-radius:12px;padding:8px;margin-bottom:14px}
+.cb-map svg{width:100%;height:auto;display:block}
+.cb-map .land{fill:#e4e2da;stroke:#fff;stroke-width:0.5}
+.cb-map .eu{fill:#afa9ec;cursor:pointer}
+.cb-map .la{fill:#5dcaa5;cursor:pointer}
+.cb-map .eu:hover,.cb-map .eu.sel{fill:#534ab7}
+.cb-map .la:hover,.cb-map .la.sel{fill:#0f6e56}
+.cb-map .dim{opacity:.35}
+.cb-map circle{cursor:pointer;stroke:#fff;stroke-width:1.5}
+.cb-map text{font-size:11px;fill:#fff;text-anchor:middle;pointer-events:none;font-weight:500}
+.cb-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.cb-tools input{flex:1;min-width:200px;padding:7px 12px;border:0.5px solid #bbb;border-radius:8px;font-size:14px}
+.cb-chip{font-size:13px;padding:5px 12px;border:0.5px solid #bbb;border-radius:99px;background:#fff;color:#222;cursor:pointer}
+.cb-chip.on{background:#222;color:#fff;border-color:#222}
+.cb-filter{font-size:13px;color:#666;margin:0 0 10px;min-height:20px}
+.cb-filter a{cursor:pointer;color:#185fa5;margin-left:6px}
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cb-grid.list{grid-template-columns:1fr}
+.cb-card{background:#fff;border:0.5px solid #ddd;border-radius:12px;overflow:hidden;cursor:pointer}
+.cb-card:hover{border-color:#999}
+.cb-card.open{border:1.5px solid #378add}
+.cb-band{padding:6px 12px;font-size:12px;font-weight:500;display:flex;justify-content:space-between}
+.cb-band.eu{background:#eeedfe;color:#3c3489}
+.cb-band.la{background:#e1f5ee;color:#085041}
+.cb-body{padding:12px 14px}
+.cb-body p{margin:0}
+.cb-name{font-weight:500;font-size:15px}
+.cb-role{font-size:13px;color:#666;margin-top:2px!important}
+.cb-det{display:none;margin-top:10px!important;padding-top:10px;border-top:0.5px solid #ddd;font-size:13px;color:#555}
+.cb-card.open .cb-det{display:block}
+.cb-det a{color:#185fa5}
+.cb-empty{text-align:center;color:#666;padding:1.5rem 0;display:none}
+</style>
 
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Alberto Santos Delgado</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Biotechnology Research Institute for the Green Transition (BRIGHT) · DTU</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇩🇰 Denmark</p>
-    <a href="https://orbit.dtu.dk/en/persons/alberto-santos-delgado/" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
+<div class="cb" id="cb">
+  <div class="cb-stats">
+    <div class="cb-stat"><small>Collaborators</small><b id="cb-n1">0</b></div>
+    <div class="cb-stat"><small>Countries</small><b id="cb-n2">0</b></div>
+    <div class="cb-stat"><small>Institutions</small><b id="cb-n3">0</b></div>
   </div>
-
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Gosia Trynka</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Science Director at Open Targets · Wellcome Sanger Institute</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇬🇧 United Kingdom</p>
-    <a href="https://www.sanger.ac.uk/person/trynka-gosia/" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
+  <div class="cb-map" id="cb-map"></div>
+  <div class="cb-tools">
+    <input id="cb-q" type="text" placeholder="Search name, institution or country">
+    <button class="cb-chip on" data-r="all">All</button>
+    <button class="cb-chip" data-r="eu">Europe</button>
+    <button class="cb-chip" data-r="la">Latin America</button>
+    <button class="cb-chip" id="cb-view">Grid</button>
   </div>
-
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Juan Gabriel Piñeros Jiménez</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Grupo Salud y Ambiente · Facultad Nacional de Salud Pública · UdeA</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇨🇴 Colombia</p>
-    <a href="https://www.udea.edu.co/wps/portal/udea/web/inicio/investigacion/areas-investigacion/inicio-fichas/fichas/facultad-nacional-salud-publica/grupo-de-investigacion-salud-y-ambiente" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
-  </div>
-
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Alejandra Medina</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Principal Investigator · Regulatory Genomics and Bioinformatics Lab · UNAM</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇲🇽 Mexico</p>
-    <a href="https://liigh.unam.mx/amedina/" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
-  </div>
-
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Pablo Romagnoli</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Investigador · CIMETSA · IUCBC</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇦🇷 Argentina</p>
-    <a href="https://bicyt.conicet.gov.ar/fichas/p/pablo-alberto-romagnoli" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
-  </div>
-
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Marcela Sjoberg</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Facultad de Ciencias Biológicas · Pontificia Universidad Católica de Chile</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇨🇱 Chile</p>
-    <a href="https://biologia.uc.cl/sjoberg-marcela/" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
-  </div>
-
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Alberto Martín</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Profesor Asociado · Facultad de Ingeniería · Universidad San Sebastián</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇨🇱 Chile</p>
-    <a href="https://researchers.uss.cl/es/persons/alberto-jes%C3%BAs-mart%C3%ADn-mart%C3%ADn/" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
-  </div>
-
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Benilton de Sá Carvalho</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Professor Associado · IMECC · Universidade Estadual de Campinas (Unicamp)</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇧🇷 Brazil</p>
-    <a href="https://portal.dados.unicamp.br/perfil?origem=&docente=309039&sigla_unidade=&nome_unidade=&nome_programa=" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
-  </div>
-
-  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem; background: #f9f9f9; border: 0.5px solid #ddd; border-radius: 12px;">
-    <p style="font-size: 14px; font-weight: 500; margin: 0;">Liliana López Kleine</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">Profesora Titular · Facultad de Ciencias · Universidad Nacional de Colombia</p>
-    <p style="font-size: 12px; color: #666; margin: 4px 0;">🇨🇴 Colombia</p>
-    <a href="https://ciencias.bogota.unal.edu.co/docente/liliana-lopez-kleine/" style="font-size: 12px; color: #1565c0; margin-top: 6px;">Profile ↗</a>
-  </div>
-
+  <p class="cb-filter" id="cb-filter"></p>
+  <div class="cb-grid" id="cb-grid"></div>
+  <p class="cb-empty" id="cb-empty">No collaborators match your search.</p>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+(function(){
+// ============ EDIT HERE: one line per collaborator ============
+// n = name, role = position/group, inst = institution, c = country (English name), reg = "eu" or "la", u = profile URL ("" if none)
+var P=[
+{n:"Alberto Santos Delgado",role:"Biotechnology Research Institute for the Green Transition (BRIGHT)",inst:"DTU",c:"Denmark",reg:"eu",u:"https://orbit.dtu.dk/en/persons/alberto-santos-delgado/"},
+{n:"Gosia Trynka",role:"Science Director at Open Targets",inst:"Wellcome Sanger Institute",c:"United Kingdom",reg:"eu",u:"https://www.sanger.ac.uk/person/trynka-gosia/"},
+{n:"Juan Gabriel Piñeros Jiménez",role:"Grupo Salud y Ambiente",inst:"Facultad Nacional de Salud Pública · UdeA",c:"Colombia",reg:"la",u:"https://www.udea.edu.co/wps/portal/udea/web/inicio/investigacion/areas-investigacion/inicio-fichas/fichas/facultad-nacional-salud-publica/grupo-de-investigacion-salud-y-ambiente"},
+{n:"Alejandra Medina",role:"Principal Investigator · Regulatory Genomics and Bioinformatics Lab",inst:"UNAM",c:"Mexico",reg:"la",u:"https://liigh.unam.mx/amedina/"},
+{n:"Pablo Romagnoli",role:"Investigador · CIMETSA",inst:"IUCBC",c:"Argentina",reg:"la",u:"https://bicyt.conicet.gov.ar/fichas/p/pablo-alberto-romagnoli"},
+{n:"Marcela Sjoberg",role:"Facultad de Ciencias Biológicas",inst:"Pontificia Universidad Católica de Chile",c:"Chile",reg:"la",u:"https://biologia.uc.cl/sjoberg-marcela/"},
+{n:"Alberto Martín",role:"Profesor Asociado · Facultad de Ingeniería",inst:"Universidad San Sebastián",c:"Chile",reg:"la",u:"https://researchers.uss.cl/es/persons/alberto-jes%C3%BAs-mart%C3%ADn-mart%C3%ADn/"},
+{n:"Benilton de Sá Carvalho",role:"Professor Associado · Institute of Mathematics, Statistics and Scientific Computing",inst:"Unicamp",c:"Brazil",reg:"la",u:"https://portal.dados.unicamp.br/perfil?origem=&docente=309039&sigla_unidade=&nome_unidade=&nome_programa="},
+{n:"Liliana López Kleine",role:"Profesora Titular · Facultad de Ciencias",inst:"Universidad Nacional de Colombia",c:"Colombia",reg:"la",u:"https://ciencias.bogota.unal.edu.co/docente/liliana-lopez-kleine/"}
+];
+// ==============================================================
+var st={reg:"all",c:null,list:false};
+var $=function(i){return document.getElementById(i)};
+var regName={eu:"Europe",la:"Latin America"};
+
+function visible(){
+  var q=$("cb-q").value.toLowerCase();
+  return P.filter(function(p){
+    return (st.reg==="all"||p.reg===st.reg)&&(!st.c||p.c===st.c)&&
+      (p.n+p.role+p.inst+p.c).toLowerCase().indexOf(q)>-1;
+  });
+}
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+
+function render(){
+  var f=visible(),g=$("cb-grid");
+  g.innerHTML="";g.className="cb-grid"+(st.list?" list":"");
+  f.forEach(function(p){
+    var c=el("div","cb-card"),b=el("div","cb-band "+p.reg);
+    b.appendChild(el("span","",p.c));b.appendChild(el("span","",regName[p.reg]));
+    var o=el("div","cb-body");
+    o.appendChild(el("p","cb-name",p.n));
+    o.appendChild(el("p","cb-role",p.role));
+    var d=el("p","cb-det",p.inst);
+    if(p.u){d.appendChild(document.createTextNode(" · "));var a=el("a","","Profile ↗");a.href=p.u;a.target="_blank";a.rel="noopener";a.onclick=function(e){e.stopPropagation()};d.appendChild(a)}
+    o.appendChild(d);c.appendChild(b);c.appendChild(o);
+    c.onclick=function(){c.classList.toggle("open")};
+    g.appendChild(c);
+  });
+  $("cb-empty").style.display=f.length?"none":"block";
+  $("cb-n1").textContent=f.length;
+  $("cb-n2").textContent=new Set(f.map(function(p){return p.c})).size;
+  $("cb-n3").textContent=new Set(f.map(function(p){return p.inst})).size;
+  var fl=$("cb-filter");fl.textContent="";
+  if(st.c){fl.appendChild(document.createTextNode("Showing: "+st.c));var x=el("a","","clear");x.onclick=function(){st.c=null;update()};fl.appendChild(x)}
+  paintMap(f);
+}
+function update(){render()}
+
+var paint=function(){};
+function paintMap(f){paint(f)}
+
+function initMap(){
+  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(function(r){return r.json()}).then(function(w){
+    var feats=topojson.feature(w,w.objects.countries).features.filter(function(d){return d.properties.name!=="Antarctica"});
+    var W=960,H=460;
+    var proj=d3.geoNaturalEarth1().fitSize([W,H],{type:"FeatureCollection",features:feats});
+    var path=d3.geoPath(proj);
+    var svg=d3.select("#cb-map").append("svg").attr("viewBox","0 0 "+W+" "+H).attr("role","img").attr("aria-label","World map of collaborator countries");
+    var regOf={};P.forEach(function(p){regOf[p.c]=p.reg});
+    svg.selectAll("path").data(feats).enter().append("path").attr("d",path)
+      .attr("class",function(d){return regOf[d.properties.name]?regOf[d.properties.name]:"land"})
+      .each(function(d){if(regOf[d.properties.name]){d3.select(this).append("title").text(d.properties.name)}})
+      .on("click",function(e,d){var n=d.properties.name;if(!regOf[n])return;st.c=(st.c===n?null:n);update()});
+    var cnt={};P.forEach(function(p){cnt[p.c]=(cnt[p.c]||0)+1});
+    var dots=feats.filter(function(d){return cnt[d.properties.name]});
+    var gs=svg.selectAll("g.dot").data(dots).enter().append("g").attr("class","dot")
+      .attr("transform",function(d){var c=path.centroid(d);if(d.properties.name==="United Kingdom"){c=proj([-2,54])}if(d.properties.name==="Denmark"){c=proj([10,56])}if(d.properties.name==="Chile"){c=proj([-73,-40])}if(d.properties.name==="Argentina"){c=proj([-63,-33])}return "translate("+c+")"})
+      .on("click",function(e,d){var n=d.properties.name;st.c=(st.c===n?null:n);update()});
+    gs.append("circle").attr("r",function(d){return 7+cnt[d.properties.name]*2}).attr("fill",function(d){return regOf[d.properties.name]==="eu"?"#534ab7":"#0f6e56"});
+    gs.append("text").attr("dy","4").text(function(d){return cnt[d.properties.name]});
+    paint=function(f){
+      var on={};f.forEach(function(p){on[p.c]=1});
+      svg.selectAll("path").classed("sel",function(d){return st.c===d.properties.name})
+        .classed("dim",function(d){return regOf[d.properties.name]&&!on[d.properties.name]});
+      gs.style("opacity",function(d){return on[d.properties.name]?1:.25});
+    };
+    paint(visible());
+  }).catch(function(){var m=$("cb-map");if(m)m.style.display="none"});
+}
+
+document.querySelectorAll("#cb [data-r]").forEach(function(b){
+  b.onclick=function(){
+    st.reg=b.getAttribute("data-r");st.c=null;
+    document.querySelectorAll("#cb [data-r]").forEach(function(x){x.classList.toggle("on",x===b)});
+    update();
+  }
+});
+$("cb-q").oninput=update;
+$("cb-view").onclick=function(){st.list=!st.list;this.textContent=st.list?"List":"Grid";update()};
+render();
+if(window.d3&&window.topojson){initMap()}else{$("cb-map").style.display="none"}
+})();
+</script>
 ```
