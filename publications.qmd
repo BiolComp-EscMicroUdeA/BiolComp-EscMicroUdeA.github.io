@@ -1,5 +1,24 @@
 ---
 title: "Publications"
+
+---
+
+## Selected Publications
+
+[`Harnessing single-cell gene regulatory networks for precision health`](https://doi.org/10.1177/10815589261483678)  
+*Molina-Mora JA, Spetale FE, Campos TL, Romero PE, Inchausti L, Turjanski AG, Alcántara I, Ribeiro Dias MF, Filippi CV, Domínguez M, Bizzotto J, Senra D, García-Chávez JN, Hoepfner C, Osorio-Mogollon C, Rangel-Chávez CP, Foronda V, Rougon-Cardoso A, Selem-Mojica N, Cuesta-Astroz Y, Aguilar-Bartels C, Campos-Sánchez R, Divala LT, Gurwitz KT, Brooksbank C. Landscape and training opportunities in artificial intelligence for biosciences in Latin America: the BiotrAIn project. Front Artif Intell. 2026 Oct 14;9:1931300. doi: 10.3389/frai.2026.1931300. PMID: 42952854; PMCID: PMC13713524.* (2026)  
+***Journal of Investigative Medicine***
+
+
+
+[![](images/Harnessing single-cell gene regulatory networks for precision health.PNG){width=300px}](https://doi.org/10.1177/10815589261483678)
+
+
+---
+
+
+
+
 ---
 
 ## Selected Publications
