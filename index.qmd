@@ -13,11 +13,10 @@ and host-pathogen interactions through the lens of metagenomics, single-cell and
 
 - **Metagenomics and resistome analysis** — characterization of antimicrobial 
   resistance genes in environmental and clinical samples.
-- **Genomics and molecular epidemiology** — genomic, evolutionary, and 
-  epidemiological characterization of bacterial pathogens.
+- **Microbial Genomics** — Microbial Diversity.
 - **Host-pathogen interactions** — using model organisms to study 
   bacteria-host dynamics.
-
+- [**Single-Cell Biology** — Mapping Immune Cell Diversity Across Latin America.](https://jaguar.liigh.unam.mx/)
 ## Latest News
 
 -  New...
